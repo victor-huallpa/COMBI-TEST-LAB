@@ -1,3 +1,3 @@
 benchmark,repeticiones,media_voraz,desv_std_voraz,media_aleatoria,allpairspy_casos,p_wilcoxon_voraz_vs_aleatorio,menor_conocido_colbourn,ratio_vs_menor_conocido,nota
-validacion_4x3,30,10.3,1.0221680811915899,19.933333333333334,,1.6405589938543058e-06,,,AllPairsPy no instalado en esta corrida; mínimo Colbourn no cargado.
-despliegue_web_demo,30,9.566666666666666,0.6260623155792927,14.8,,1.5282807883044677e-06,,,AllPairsPy no instalado en esta corrida; mínimo Colbourn no cargado.
+validacion_4x3,30,10.3,1.0221680811915899,19.933333333333334,9,1.6405589938543058e-06,,,Mínimo Colbourn no cargado; no se evalúa la hipótesis del 20%.
+despliegue_web_demo,30,9.566666666666666,0.6260623155792927,14.8,8,1.5282807883044677e-06,,,Mínimo Colbourn no cargado; no se evalúa la hipótesis del 20%.
