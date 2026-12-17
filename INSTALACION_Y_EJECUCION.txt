@@ -1,0 +1,137 @@
+COMBI-TEST LAB
+INSTRUCCIONES DE INSTALACION Y EJECUCION
+========================================
+
+A. REQUISITOS PREVIOS
+---------------------
+1. Windows 10/11 (también funciona en Linux/macOS).
+2. Python 3.10 o superior.
+3. Conexión a internet para descargar las dependencias.
+4. Aproximadamente 500 MB libres para entorno y paquetes.
+
+B. VERIFICAR PYTHON
+-------------------
+1. Abra el menú Inicio.
+2. Escriba CMD y abra Símbolo del sistema.
+3. Ejecute:
+
+   python --version
+
+Debe aparecer Python 3.10 o una versión superior.
+Si Windows no reconoce "python", instale Python desde:
+https://www.python.org/downloads/
+
+Durante la instalación marque la opción:
+"Add Python to PATH".
+
+C. DESCOMPRIMIR EL PROYECTO
+---------------------------
+1. Extraiga COMBI_TEST_LAB.zip.
+2. Ingrese a la carpeta COMBI_TEST_LAB.
+3. En el Explorador de archivos, haga clic en la barra de direcciones,
+   escriba CMD y presione ENTER.
+
+D. CREAR EL ENTORNO VIRTUAL
+---------------------------
+Ejecute, línea por línea:
+
+   python -m venv .venv
+   .venv\Scripts\activate
+
+Si la activación fue correcta, aparecerá (.venv) al inicio de la línea.
+
+E. INSTALAR LAS DEPENDENCIAS
+----------------------------
+Ejecute:
+
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+
+Espere a que termine la instalación. No cierre la ventana durante el proceso.
+
+F. INICIAR EL SOFTWARE
+----------------------
+Ejecute:
+
+   streamlit run app.py
+
+El navegador debe abrir la aplicación. Si no se abre automáticamente,
+copie esta dirección en Chrome, Edge o Firefox:
+
+   http://localhost:8501
+
+Para cerrar el sistema, vuelva a CMD y presione CTRL + C.
+
+G. USO BÁSICO
+-------------
+1. En la barra lateral seleccione un ejemplo o cargue uno.
+2. Edite la tabla de parámetros y sus valores.
+3. Agregue restricciones de tipo "implica" o "excluye", si corresponde.
+4. Seleccione la fuerza t=2 o t=3.
+5. Configure la semilla.
+6. Presione "Generar suite de pruebas".
+7. Revise el total exhaustivo, las configuraciones válidas, las interacciones,
+   la cobertura, la suite final y las gráficas.
+8. Descargue la suite en CSV o el archivo de pruebas pytest.
+
+H. EJECUTAR LAS PRUEBAS DEL PROYECTO
+------------------------------------
+Con el entorno virtual activo, ejecute:
+
+   pytest -q
+
+I. REGENERAR EL EXPERIMENTO Y LAS FIGURAS
+-----------------------------------------
+Desde la carpeta raíz del proyecto, ejecute:
+
+   python experimentos\run_all.py
+
+Los CSV se guardarán en la carpeta "salidas".
+Las figuras PNG de 300 dpi se guardarán en "experimentos\figuras".
+
+J. ERRORES FRECUENTES
+---------------------
+1. "python no se reconoce..."
+   - Reinstale Python y marque "Add Python to PATH".
+   - Cierre y vuelva a abrir CMD.
+
+2. "No module named streamlit" o error de otra librería:
+   - Active el entorno: .venv\Scripts\activate
+   - Ejecute: pip install -r requirements.txt
+
+3. "streamlit no se reconoce":
+   - Ejecute: python -m streamlit run app.py
+
+4. El puerto 8501 está ocupado:
+   - Ejecute: streamlit run app.py --server.port 8502
+   - Abra http://localhost:8502
+
+5. No se genera una suite:
+   - Compruebe que cada parámetro tenga valores.
+   - Compruebe que no existan nombres repetidos.
+   - Revise si las restricciones son contradictorias.
+
+6. La aplicación no abre:
+   - Verifique que CMD esté ubicado en la carpeta donde se encuentra app.py.
+   - Verifique que el entorno virtual esté activo.
+
+K. CONTENIDO DE CARPETAS
+------------------------
+nucleo/       Modelo matemático y algoritmos propios.
+experimentos/ Scripts de medición y figuras.
+tests/        Pruebas unitarias y de propiedades.
+datos/        Configuraciones demostrativas.
+docs/         Manual, memoria, artículo y contenido del póster.
+salidas/      Resultados CSV de experimentos.
+
+L. IMPORTANTE PARA LA ENTREGA ACADÉMICA
+---------------------------------------
+El caso de despliegue web incluido es demostrativo, no un sistema real del equipo.
+Antes de sustentar:
+- Incorporar un sistema real con restricciones.
+- Identificar una instancia y mínimo conocido de las tablas de Colbourn.
+- Ejecutar los experimentos y conservar los CSV y las figuras generadas.
+- Completar nombres de integrantes, repositorio y enlace del video.
+- Revisar el artículo con la plantilla IEEE solicitada.
+- Resolver la diferencia de formato del póster indicada en el documento:
+  la sección inicial menciona A0, mientras que la sección 5.5 solicita 90 x 120 cm.

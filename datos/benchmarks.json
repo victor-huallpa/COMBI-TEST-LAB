@@ -1,0 +1,118 @@
+{
+  "validacion_4x3": {
+    "nombre": "Validación mínima: 4 parámetros × 3 valores",
+    "descripcion": "Caso requerido por las indicaciones: 81 configuraciones exhaustivas y cota de referencia 9 para t=2.",
+    "tipo": "validacion_controlada",
+    "known_minimum": null,
+    "parametros": [
+      {
+        "nombre": "P1",
+        "valores": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "nombre": "P2",
+        "valores": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "nombre": "P3",
+        "valores": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "nombre": "P4",
+        "valores": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    ],
+    "restricciones": []
+  },
+  "despliegue_web_demo": {
+    "nombre": "Despliegue web (caso demostrativo con restricciones)",
+    "descripcion": "Configuración representativa ficticia; debe sustituirse o validarse con un sistema real del equipo.",
+    "tipo": "demostrativo_no_real",
+    "known_minimum": null,
+    "parametros": [
+      {
+        "nombre": "Sistema operativo",
+        "valores": [
+          "Linux",
+          "Windows"
+        ]
+      },
+      {
+        "nombre": "Navegador",
+        "valores": [
+          "Chrome",
+          "Firefox",
+          "Edge"
+        ]
+      },
+      {
+        "nombre": "Base de datos",
+        "valores": [
+          "PostgreSQL",
+          "MySQL"
+        ]
+      },
+      {
+        "nombre": "Autenticacion",
+        "valores": [
+          "Local",
+          "SSO"
+        ]
+      },
+      {
+        "nombre": "Proveedor identidad",
+        "valores": [
+          "Ninguno",
+          "AzureAD",
+          "Keycloak"
+        ]
+      },
+      {
+        "nombre": "Cache",
+        "valores": [
+          "Redis",
+          "Memcached"
+        ]
+      }
+    ],
+    "restricciones": [
+      {
+        "tipo": "excluye",
+        "parametro_a": "Autenticacion",
+        "valor_a": "Local",
+        "parametro_b": "Proveedor identidad",
+        "valor_b": "AzureAD"
+      },
+      {
+        "tipo": "excluye",
+        "parametro_a": "Autenticacion",
+        "valor_a": "Local",
+        "parametro_b": "Proveedor identidad",
+        "valor_b": "Keycloak"
+      },
+      {
+        "tipo": "excluye",
+        "parametro_a": "Autenticacion",
+        "valor_a": "SSO",
+        "parametro_b": "Proveedor identidad",
+        "valor_b": "Ninguno"
+      }
+    ]
+  }
+}
